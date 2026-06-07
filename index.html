@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Action Hub</title>
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=telma@400,700&display=swap">
+    <link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="quires.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div id="splash" class="screen">
+        <div class="logo">Ah</div>
+        <h1>ActionHub</h1>
+        <p>Loading...</p>
+    </div>
+    <!-- login card------------ -->
+    <div id="login" class="screen hidden">
+    <div class="card login-card"> 
+        <div class="login-logo">Ah</div>
+        <h2>ActionHub</h2>
+        <input
+            type="text"
+            id="username"
+            placeholder="Enter Username"
+        />
+        <button  class="btn" onclick="login()">
+            Continue
+        </button>
+    </div>
+    </div>
+    <div id="home" class="screen hidden">
+        <!-- Header -->
+        <header class="header">
+            <div class="small-logo">Ah</div>
+    
+            <h2>ActionHub</h2>
+    
+            <div class="username" id="welcome"></div>
+    
+            <div class="marquee">
+                <span>Action according to plan, not to your mood.</span>
+            </div>
+        </header>
+    
+        <!-- Main Content -->
+        <main class="content">
+            <div class="categories-box">
+                <div class="category-header">
+                    <h3>Categories</h3>
+                    <button onclick="addCategory()"> + </button>
+                </div>
+                <div id="categories"></div>
+            </div>
+        </main>
+        <!-- Footer -->
+        <footer class="footer">
+
+            <button class="reset-btn" onclick="resetApp()">
+                ↺ Reset App
+            </button>
+        
+            <br><br>
+        
+            © ActionHub <br>
+            Turn Plans Into Action.
+        
+        </footer>
+    </div>            
+    <div id="categoryPage" class="screen hidden">
+        <div class="card">
+            <div class="back" onclick="goHome()">↩ Back </div>  
+            <h2 id="categoryTitle"></h2>
+            <div class="task-input">
+                <input id="taskInput" placeholder="New Task">
+                <button onclick="addTask()"> + </button>
+            </div>
+            <div class="task-list" id="taskList"> </div>
+        </div>
+    </div> 
+    <div id="categoryModal" class="modal hidden">
+        <div class="modal-box">
+            <h3>Add Category</h3>
+            <input
+                type="text"
+                id="categoryName"
+                placeholder="Category Name" >
+            <div class="modal-actions">
+                <button onclick="saveCategory()">Save</button>
+                <button onclick="closeModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
